@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ramadan Countdown</title>
+  <style>
+    body {
+      background: #f8f9fa;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    .countdown-container {
+      display: flex;
+      gap: 20px;
+    }
+    .countdown-box {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      min-width: 100px;
+    }
+    .countdown-box h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      color: #28a745;
+    }
+    .countdown-box p {
+      margin: 5px 0 0;
+      font-size: 1rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Ramadan Calculator</h2>
+  <div class="countdown-container">
+    <div class="countdown-box" id="months"><h1>0</h1><p>Months</p></div>
+    <div class="countdown-box" id="days"><h1>0</h1><p>Days</p></div>
+    <div class="countdown-box" id="hours"><h1>0</h1><p>Hours</p></div>
+    <div class="countdown-box" id="minutes"><h1>0</h1><p>Minutes</p></div>
+    <div class="countdown-box" id="seconds"><h1>0</h1><p>Seconds</p></div>
+  </div>
+
+  <script>
+    // Set the target date for next Ramadan (approximate for 2026 — adjust when official)
+    const nextRamadan = new Date("February 18, 2026 00:00:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      let diff = nextRamadan - now;
+
+      if (diff < 0) {
+        document.querySelector("h2").innerText = "Ramadan has started!";
+        document.querySelector(".countdown-container").style.display = "none";
+        return;
+      }
+
+      // Calculate time parts
+      let months = Math.floor(diff / (1000 * 60 * 60 * 24 * 30.4375)); // average month length
+      let days = Math.floor((diff % (1000 * 60 * 60 * 24 * 30.4375)) / (1000 * 60 * 60 * 24));
+      let hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      let minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      let seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      // Update HTML
+      document.querySelector("#months h1").innerText = months;
+      document.querySelector("#days h1").innerText = days;
+      document.querySelector("#hours h1").innerText = hours;
+      document.querySelector("#minutes h1").innerText = minutes;
+      document.querySelector("#seconds h1").innerText = seconds;
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+
+</body>
+</html>
